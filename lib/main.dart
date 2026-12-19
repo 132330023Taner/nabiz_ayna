@@ -4,7 +4,6 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'history_page.dart';
 import 'ppg_controller.dart';
-import 'ppg_models.dart';
 import 'ppg_processor.dart';
 import 'summary_page.dart';
 
@@ -19,7 +18,7 @@ class NabizAynaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'NabızAyna',
+      title: 'NabizAyna',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.red, useMaterial3: true),
       home: const RootShellPage(),
