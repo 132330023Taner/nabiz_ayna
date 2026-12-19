@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'dart:isolate';
 import 'dart:typed_data';
 import 'package:camera/camera.dart';
@@ -163,11 +164,14 @@ class PpgController {
       (c) => c.lensDirection == CameraLensDirection.back,
     );
 
+    final formatGroup =
+        Platform.isIOS ? ImageFormatGroup.bgra8888 : ImageFormatGroup.yuv420;
+
     _camera = CameraController(
       backCam,
       ResolutionPreset.low,
       enableAudio: false,
-      imageFormatGroup: ImageFormatGroup.yuv420,
+      imageFormatGroup: formatGroup,
     );
 
     await _camera!.initialize();
